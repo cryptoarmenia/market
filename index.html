@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Market | CryptoArmenia </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #080a0f;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 350px;
+            background: rgba(255,255,255,0.02);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .market-section {
+            padding: 20px;
+        }
+
+        .market-section h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--glass);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .asset-item:hover {
+            background: rgba(0, 242, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .asset-info { display: flex; align-items: center; gap: 10px; }
+        .asset-info i { color: var(--primary); width: 20px; }
+        .asset-name { font-weight: 600; font-size: 0.9rem; }
+        .asset-symbol { font-size: 0.7rem; color: #888; }
+
+        /* --- CHART AREA --- */
+        .chart-container {
+            flex: 1;
+            background: #000;
+            position: relative;
+        }
+
+        #tradingview_widget {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            main { flex-direction: column; }
+            .sidebar { width: 100%; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">CRYPTOARMENIA Market</a>
+        <div style="font-size: 12px; color: var(--accent);">ՇՈՒԿԱՆ ԲԱՑ Է (LIVE)</div>
+    </header>
+
+    <main>
+        <div class="sidebar">
+            <div class="market-section">
+                <h3>Cryptocurrencies</h3>
+                <div class="asset-item" onclick="changeChart('BINANCE:BTCUSDT')">
+                    <div class="asset-info">
+                        <i class="fab fa-bitcoin"></i>
+                        <div>
+                            <div class="asset-name">Bitcoin</div>
+                            <div class="asset-symbol">BTC / USDT</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="asset-item" onclick="changeChart('BINANCE:ETHUSDT')">
+                    <div class="asset-info">
+                        <i class="fab fa-ethereum"></i>
+                        <div>
+                            <div class="asset-name">Ethereum</div>
+                            <div class="asset-symbol">ETH / USDT</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="asset-item" onclick="changeChart('BINANCE:SOLUSDT')">
+                    <div class="asset-info">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <div class="asset-name">Solana</div>
+                            <div class="asset-symbol">SOL / USDT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="market-section">
+                <h3>Forex Market</h3>
+                <div class="asset-item" onclick="changeChart('FX:EURUSD')">
+                    <div class="asset-info">
+                        <i class="fas fa-euro-sign"></i>
+                        <div>
+                            <div class="asset-name">Euro / Dollar</div>
+                            <div class="asset-symbol">EUR / USD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="asset-item" onclick="changeChart('FX:GBPUSD')">
+                    <div class="asset-info">
+                        <i class="fas fa-pound-sign"></i>
+                        <div>
+                            <div class="asset-name">Pound / Dollar</div>
+                            <div class="asset-symbol">GBP / USD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="asset-item" onclick="changeChart('FX:USDJPY')">
+                    <div class="asset-info">
+                        <i class="fas fa-yen-sign"></i>
+                        <div>
+                            <div class="asset-name">Dollar / Yen</div>
+                            <div class="asset-symbol">USD / JPY</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="asset-item" onclick="changeChart('OANDA:XAUUSD')">
+                    <div class="asset-info">
+                        <i class="fas fa-gem"></i>
+                        <div>
+                            <div class="asset-name">Gold</div>
+                            <div class="asset-symbol">XAU / USD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div id="tradingview_widget"></div>
+        </div>
+    </main>
+
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script type="text/javascript">
+        let currentSymbol = "BINANCE:BTCUSDT";
+
+        function loadChart(symbol) {
+            new TradingView.widget({
+                "autosize": true,
+                "symbol": symbol,
+                "interval": "D",
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1",
+                "locale": "en",
+                "toolbar_bg": "#f1f3f6",
+                "enable_publishing": false,
+                "hide_side_toolbar": false,
+                "allow_symbol_change": true,
+                "container_id": "tradingview_widget"
+            });
+        }
+
+        function changeChart(symbol) {
+            loadChart(symbol);
+        }
+
+        // Ինքնաշխատ բեռնում առաջին անգամ
+        loadChart(currentSymbol);
+    </script>
+</body>
+</html>
